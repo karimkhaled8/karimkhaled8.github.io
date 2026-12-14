@@ -190,7 +190,7 @@
     nav ul{width:100%;gap:14px;font-size:.84rem;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding-bottom:2px}
     nav ul::-webkit-scrollbar{display:none}
     nav ul a{display:inline-block;padding:6px 0}
-    nav ul li:nth-child(3){display:none} /* Skills: least needed, frees room so all links fit */
+    nav ul li:nth-child(3),nav ul li:last-child{display:none} /* Skills + CV: hero has a CV button; frees room so all links fit */
     .hero{padding-top:56px}
   }
   @media (max-width:520px){.skills{grid-template-columns:1fr}.proj{padding:22px}}
@@ -209,6 +209,7 @@
       <li><a href="#projects">Projects</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><a href="Karim-Khaled-CV.pdf" download style="color:var(--accent)">CV ↓</a></li>
     </ul>
   </div>
 </nav>
@@ -227,6 +228,7 @@
         <div class="btns">
           <a class="btn primary" href="#contact">Start a project →</a>
           <a class="btn ghost" href="#projects">See my work</a>
+          <a class="btn ghost" href="Karim-Khaled-CV.pdf" download>Download CV ↓</a>
         </div>
       </div>
       <div class="term" aria-hidden="true">
@@ -521,6 +523,7 @@
           <a class="btn primary" href="mailto:karimkhaled889@yahoo.com">Email me</a>
           <a class="btn ghost" href="https://www.linkedin.com/in/karimkhaledd" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn ghost" href="https://github.com/karimkhaled8" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn ghost" href="Karim-Khaled-CV.pdf" download>Download CV ↓</a>
         </div>
       </div>
     </div>

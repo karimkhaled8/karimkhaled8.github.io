@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Karim Khaled — CV</title>
+<!-- Source for Karim-Khaled-CV.pdf. Regenerate: msedge --headless --print-to-pdf=Karim-Khaled-CV.pdf --no-pdf-header-footer cv.html -->
+<style>
+  @page{size:A4;margin:12mm 14mm}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI',Arial,sans-serif;color:#1c2330;font-size:9.6pt;line-height:1.42}
+  a{color:inherit;text-decoration:none}
+  header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #10b981;padding-bottom:8px;margin-bottom:10px}
+  h1{font-size:22pt;letter-spacing:-.5px;line-height:1}
+  .role{color:#0e9f6e;font-weight:600;font-size:11pt;margin-top:4px}
+  .contact{text-align:right;font-size:8.8pt;color:#465063;line-height:1.55}
+  h2{font-size:10pt;text-transform:uppercase;letter-spacing:1.4px;color:#0e9f6e;margin:11px 0 5px}
+  p{margin-bottom:4px}
+  .job{display:flex;justify-content:space-between;font-weight:700;font-size:10.2pt}
+  .job span{font-weight:400;color:#5b6577;font-size:9pt}
+  .sub{color:#5b6577;margin-bottom:4px}
+  ul{padding-left:15px;margin-bottom:4px}
+  li{margin-bottom:2.5px}
+  li b{color:#111827}
+  .skills{display:grid;grid-template-columns:118px 1fr;gap:2px 10px}
+  .skills b{color:#111827}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Karim Khaled</h1>
+    <div class="role">Full-Stack .NET Developer · Fintech</div>
+  </div>
+  <div class="contact">
+    Cairo, Egypt · Open to remote freelance<br>
+    <a href="mailto:karimkhaled889@yahoo.com">karimkhaled889@yahoo.com</a><br>
+    <a href="https://karimkhaled8.github.io">karimkhaled8.github.io</a> ·
+    <a href="https://www.linkedin.com/in/karimkhaledd">linkedin.com/in/karimkhaledd</a> ·
+    <a href="https://github.com/karimkhaled8">github.com/karimkhaled8</a>
+  </div>
+</header>
+
+<h2>Summary</h2>
+<p>Full-stack .NET developer at a Buy-Now-Pay-Later fintech, where I build and own production systems that move real money: third-party merchant integrations, loan booking and refunds, a Redis caching service, and a full sales-agent app backend. I build complete systems from scratch, from requirements to deployment, with a focus on security, reliability and clean architecture.</p>
+
+<h2>Experience</h2>
+<div class="job">Full Stack Developer — Souhoola (BNPL / Consumer Finance)<span>May 2025 – Present · Cairo</span></div>
+<ul>
+  <li><b>Third-party integrations:</b> built and own the integrations with external merchants and partners (e.g. Noon, Carrefour), including an embedded iframe checkout, merchant-token auth, idempotent OTP, partner webhooks for success, failure and refunds, and refund and partial-refund APIs.</li>
+  <li><b>Loan booking and refund engine:</b> redesigned booking and moved it to a background worker with cancel and refund guards. Rebuilt refund and partial refund with retrying background jobs. Integrated with the Oracle loan-management system.</li>
+  <li><b>Caching service:</b> designed and built a Dockerized Redis Caching API to fix overloaded servers. It caches promotions, products, wallets, transactions and credit-score results, uses Hangfire refresh jobs and cache invalidation, and greatly reduced load on the core systems.</li>
+  <li><b>Sales Agent App:</b> owned the full backend, from login with OTP and location checks, through customer lookup and KYC document upload, to an admin panel and activity logs, with all payloads AES-GCM encrypted.</li>
+  <li><b>Platform:</b> virtual-card checkout and fees, card-loan credit retry worker, Redis-backed feature flags, installment simulator, merchant POS payload encryption, and auto-loan archiving. 570+ commits across 7+ production APIs.</li>
+</ul>
+
+<div class="job">Full-Stack .NET Trainee — Information Technology Institute (ITI)<span>Nov 2024 – May 2025 · Cairo</span></div>
+<ul>
+  <li>Intensive scholarship program covering C#, ASP.NET Core, EF Core, SQL Server and front-end development.</li>
+</ul>
+
+<h2>Projects</h2>
+<div class="job">Gym Community — Social Fitness API<span>github.com/karimkhaled8/GymCommunity</span></div>
+<ul><li>ASP.NET Core 9 Web API with Clean Architecture: Identity and JWT plus Google and Facebook login, SignalR real-time features, AWS S3 media, a MailKit email service, QR codes, EF Core and Scalar docs.</li></ul>
+<div class="job">The Club Gym — Management System<span>github.com/karimkhaled8/TheClubGymproject</span></div>
+<ul><li>Windows Forms and EF Core desktop app for gym members, subscriptions and daily operations.</li></ul>
+
+<h2>Skills</h2>
+<div class="skills">
+  <b>Backend</b><span>C#, .NET 9, ASP.NET Core Web API &amp; MVC, LINQ, SignalR, AutoMapper, REST, Webhooks</span>
+  <b>Data</b><span>SQL Server, Oracle, EF Core, Redis, query tuning, migrations</span>
+  <b>Architecture</b><span>Clean Architecture, Modular Monolith, MediatR, Repository / Unit of Work, BFF APIs, idempotency</span>
+  <b>Security</b><span>JWT, ASP.NET Identity, OAuth (Google / Facebook), AES-GCM encryption, OTP</span>
+  <b>Infra &amp; Tools</b><span>Docker, Hangfire, AWS S3, Azure DevOps, Git</span>
+  <b>Frontend</b><span>HTML, CSS, JavaScript, Razor, WinForms</span>
+</div>
+
+<h2>Education</h2>
+<div class="job">B.Sc. Engineering — Helwan University<span>2019 – 2024 · Cairo</span></div>
+<p class="sub">Languages: Arabic (native), English (professional working)</p>
+</body>
+</html>
