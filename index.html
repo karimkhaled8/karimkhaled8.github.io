@@ -188,7 +188,7 @@
             <div class="badge" style="margin-top:8px"><i></i> Open to part-time remote freelance</div></div>
         </div>
         <h1>I build <span class="grad">complete systems</span> from scratch, from idea to production.</h1>
-        <p class="lead">I'm Karim, a full-stack .NET developer. Tell me what you need and I'll design, build and ship it. At a fintech company that handles real money, I built a Redis caching service and a complete sales-agent app backend from scratch.</p>
+        <p class="lead">I'm Karim, a full-stack .NET developer. Tell me what you need and I'll design, build and ship it. At a fintech company that handles real money, I built the Noon &amp; Carrefour checkout integrations, the loan booking and refund engine, a Redis caching service, and a complete sales-agent app backend.</p>
         <div class="btns">
           <a class="btn primary" href="#contact">Start a project →</a>
           <a class="btn ghost" href="#projects">See my work</a>
@@ -203,7 +203,7 @@
     <div class="stats r">
       <div class="stat"><b>1.5+ yrs</b><span>Production fintech backend</span></div>
       <div class="stat"><b>7+</b><span>Production APIs: mobile, merchant, sales, checkout, dashboard…</span></div>
-      <div class="stat"><b>2</b><span>Services built from scratch: Caching API &amp; Sales App</span></div>
+      <div class="stat"><b>Noon · Carrefour</b><span>Checkout integrations I built end to end</span></div>
       <div class="stat"><b>570+</b><span>Commits shipped to production code</span></div>
     </div>
   </div>
@@ -214,6 +214,7 @@
         <div class="eyebrow">// about</div>
         <h2>I fix the problems that slow a business down.</h2>
         <p>I'm a backend developer at <b>Souhoola</b>, a consumer-finance and Buy-Now-Pay-Later company in Egypt. When I joined, the servers were overloaded. I designed and built a dedicated <b>Redis caching service</b> that took that load off the main systems, and it made a big difference to performance.</p>
+        <p>I own the <b>loan booking and refund engine</b>, from the moment a customer pays to a full or partial refund, and I built the <b>online checkout integrations with Noon and Carrefour</b> that let shoppers pay with Souhoola through an embedded iframe.</p>
         <p>I also own the <b>Sales App backend</b> from start to finish: every step a sales agent takes, from finding a customer to KYC documents, OTP verification and the admin panel that manages the agents.</p>
         <p>I like clean boundaries, secure-by-default APIs, and code the next developer can read. I trained in ITI's intensive Full-Stack .NET program, and I'm now taking on part-time freelance work alongside my job.</p>
       </div>
@@ -239,7 +240,7 @@
         <div class="skill r"><h3><em>→</em> REST APIs for mobile &amp; web</h3><p>Secure, documented ASP.NET Core APIs your mobile or frontend team can start using right away.</p></div>
         <div class="skill r"><h3><em>→</em> Admin dashboards</h3><p>Internal panels to manage users, orders, content and data, with role-based access.</p></div>
         <div class="skill r"><h3><em>→</em> Performance &amp; caching</h3><p>Slow app or overloaded servers? I find the bottleneck and fix it with Redis, better queries and background jobs.</p></div>
-        <div class="skill r"><h3><em>→</em> Integrations</h3><p>Payment gateways, OTP/SMS, email, cloud storage, Google and Facebook login, and webhooks.</p></div>
+        <div class="skill r"><h3><em>→</em> Integrations</h3><p>Payment flows, checkout iframes, merchant webhooks, OTP/SMS, email, cloud storage and social login. I've shipped these for Noon and Carrefour.</p></div>
         <div class="skill r"><h3><em>→</em> Fixes &amp; new features</h3><p>Bug fixing, refactoring and new features in your existing .NET project, delivered cleanly.</p></div>
       </div>
       <div class="steps">
@@ -260,7 +261,7 @@
       </div>
       <div class="skills">
         <div class="skill r"><h3><em>01</em> Backend</h3><div class="tags">
-          <span class="tag">C#</span><span class="tag">ASP.NET Core</span><span class="tag">Web API</span><span class="tag">MVC</span><span class="tag">LINQ</span><span class="tag">SignalR</span><span class="tag">AutoMapper</span></div></div>
+          <span class="tag">C#</span><span class="tag">ASP.NET Core</span><span class="tag">Web API</span><span class="tag">MVC</span><span class="tag">LINQ</span><span class="tag">SignalR</span><span class="tag">AutoMapper</span><span class="tag">Webhooks</span><span class="tag">Idempotency</span></div></div>
         <div class="skill r"><h3><em>02</em> Data</h3><div class="tags">
           <span class="tag">SQL Server</span><span class="tag">Oracle</span><span class="tag">EF Core</span><span class="tag">Migrations</span><span class="tag">Redis caching</span><span class="tag">Query tuning</span></div></div>
         <div class="skill r"><h3><em>03</em> Architecture</h3><div class="tags">
@@ -282,6 +283,55 @@
         <h2>Selected projects</h2>
         <p class="sub">Production fintech work, plus personal projects you can open on GitHub.</p>
       </div>
+
+      <article class="proj r">
+        <div>
+          <div class="kind">PRODUCTION · PAYMENTS · NOON &amp; CARREFOUR</div>
+          <h3>Online Checkout — Pay with Souhoola</h3>
+          <p>I built the end-to-end integration that lets customers of <b>Noon</b> and <b>Carrefour</b> choose Souhoola as a payment method and pay in installments at checkout.</p>
+          <ul>
+            <li><b>Embedded iframe checkout flow:</b> merchant-token auth, customer login, installment plans and discounts, admin fees, and booking the loan.</li>
+            <li><b>OTP verification</b> made idempotent and run as background jobs, so double clicks and retries never cause double charges.</li>
+            <li><b>Merchant webhooks</b> for Noon and Carrefour, sent on success, failure, refund and partial refund, and always delivered, even when a step fails.</li>
+            <li><b>Refund and partial-refund APIs</b> for merchants, idempotent and linked to the parent transaction.</li>
+          </ul>
+          <p class="nda">Company code is under NDA. The diagram shows the general flow only.</p>
+        </div>
+        <div class="diagram" aria-label="Checkout flow diagram">
+          <div class="row" style="--n:2"><div class="box">Noon</div><div class="box">Carrefour</div></div>
+          <div class="arrow">↓ "Pay with Souhoola"</div>
+          <div class="row"><div class="box hl">Checkout iframe · login · OTP</div></div>
+          <div class="arrow">↓</div>
+          <div class="row"><div class="box">Choose installment plan</div></div>
+          <div class="arrow">↓</div>
+          <div class="row"><div class="box hl">Book loan</div></div>
+          <div class="arrow">↑ webhooks: success · fail · refund</div>
+        </div>
+      </article>
+
+      <article class="proj r">
+        <div>
+          <div class="kind">PRODUCTION · CORE LENDING · OWNER</div>
+          <h3>Loan Booking &amp; Refund Engine</h3>
+          <p>I own the core flow that turns a purchase into a loan: booking it in the Oracle-based loan-management system, and reversing it fully or partly when a customer returns items.</p>
+          <ul>
+            <li>Redesigned the <b>booking logic</b> and moved it to a <b>background worker</b> with guards against cancel and refund races.</li>
+            <li><b>Refund and partial refund:</b> rebuilt end to end, with limit restoration handled in background jobs with retries.</li>
+            <li>Calls to the <b>loan-management system</b> (Oracle procedures), with error mapping, logging and a separate read context.</li>
+            <li>Installment calculations, including first installment with admin fees, recalculated installment values, and "design your installments".</li>
+            <li>An <b>operations booking panel</b> so the ops team can track every booking.</li>
+          </ul>
+          <p class="nda">Company code is under NDA.</p>
+        </div>
+        <div class="diagram" aria-label="Booking and refund diagram">
+          <div class="row" style="--n:3"><div class="box">Checkout</div><div class="box">Merchant POS</div><div class="box">Mobile</div></div>
+          <div class="arrow">↓ book request</div>
+          <div class="row"><div class="box hl">Booking worker (background)</div></div>
+          <div class="arrow">↓</div>
+          <div class="row" style="--n:2"><div class="box">Loan Management (Oracle)</div><div class="box">SQL Server</div></div>
+          <div class="arrow">↺ refund / partial refund · retry jobs</div>
+        </div>
+      </article>
 
       <article class="proj r">
         <div>
@@ -335,7 +385,7 @@
       <article class="proj r">
         <div>
           <div class="kind">PRODUCTION · FINTECH · 2025 – NOW</div>
-          <h3>BNPL Platform — Cards, Loans &amp; Checkout</h3>
+          <h3>Virtual Cards &amp; Platform Features</h3>
           <p>Backend for a Buy-Now-Pay-Later company: a mobile app, a merchant app, online checkout, an admin dashboard and a loan-management core, all running on .NET. I build features from start to finish across these APIs.</p>
           <ul>
             <li><b>Virtual cards:</b> card checkout, add-money fees per transaction, card-balance sync from the card processor, and a <b>Hangfire worker that retries failed card-loan credits</b> so customers aren't left without funds.</li>
@@ -413,7 +463,7 @@
       <div class="tl">
         <div class="tl-item r"><div class="when">May 2025 — Present</div>
           <h3>Full Stack Developer <span>@ Souhoola</span></h3>
-          <p>Built the Redis Caching API to take load off overloaded servers, and the full Sales Agent App backend. Also built features across the mobile, merchant, checkout and dashboard APIs: virtual cards, loans, background jobs and feature flags.</p></div>
+          <p>Owner of loan booking and refunds and the Noon &amp; Carrefour checkout integrations. Built the Redis Caching API to take load off overloaded servers, and the full Sales Agent App backend. Also built features across the mobile, merchant, checkout and dashboard APIs: virtual cards, loans, background jobs and feature flags.</p></div>
         <div class="tl-item r"><div class="when">Nov 2024 — May 2025</div>
           <h3>Full-Stack .NET Program <span>@ ITI · Scholarship</span></h3>
           <p>Intensive Full-Stack Web Development track at Egypt's Information Technology Institute, covering C#, ASP.NET Core, EF Core, SQL Server and front-end, and ending with the Gym Community project.</p></div>
