@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karim Khaled — Full-Stack .NET Developer</title>
+<meta name="description" content="Karim Khaled — full-stack .NET developer. I build complete web apps, APIs and dashboards from scratch. Available for remote freelance work.">
+<meta property="og:title" content="Karim Khaled — Backend .NET Engineer">
+<meta property="og:description" content="I build reliable backend systems for fintech: payments, loans, cards, and checkout APIs.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b0f17'/><text x='5' y='22' font-family='monospace' font-size='16' fill='%2334d399'>&gt;_</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0f17; --bg2:#111725; --card:#131a29; --line:#1f2a3d;
+    --text:#e6edf6; --muted:#8b98ad; --accent:#34d399; --accent2:#60a5fa;
+    --mono:'JetBrains Mono',ui-monospace,monospace; --sans:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;
+    background:radial-gradient(800px 500px at 85% -10%,rgba(52,211,153,.12),transparent 60%),
+               radial-gradient(700px 500px at -10% 30%,rgba(96,165,250,.10),transparent 60%),
+               linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,
+               linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px;
+    opacity:.55;mask-image:linear-gradient(#000,transparent 90%)}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:rgba(11,15,23,.7);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:var(--mono);font-weight:600;color:var(--accent)}
+  .logo span{color:var(--text)}
+  nav ul{display:flex;gap:28px;list-style:none;font-size:.92rem;color:var(--muted)}
+  nav ul a:hover{color:var(--text)}
+
+  /* hero */
+  .hero{padding:96px 0 72px;display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;color:var(--accent);
+    border:1px solid rgba(52,211,153,.35);background:rgba(52,211,153,.08);padding:6px 12px;border-radius:999px;margin-bottom:22px}
+  .badge i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+  h1{font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.08;letter-spacing:-.03em;font-weight:800}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);font-size:1.12rem;margin:20px 0 32px;max-width:540px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:.95rem;transition:.2s}
+  .btn.primary{background:var(--accent);color:#04120c}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(52,211,153,.3)}
+  .btn.ghost{border:1px solid var(--line);background:var(--bg2)}
+  .btn.ghost:hover{border-color:var(--muted)}
+
+  /* avatar: face crop of the full-body photo (face ~46% x, 28% y) */
+  .who{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+  .avatar{position:relative;width:104px;height:104px;border-radius:50%;overflow:hidden;flex:none;
+    border:2px solid var(--accent);box-shadow:0 0 0 6px rgba(52,211,153,.12),0 12px 30px rgba(0,0,0,.4);background:#2a2f36}
+  .avatar img{position:absolute;width:432%;left:-151%;top:-96%;filter:saturate(.95) contrast(1.05)}
+  .who .badge{margin:0}
+  .who b{display:block;font-size:1.05rem}
+  .who small{color:var(--muted)}
+
+  /* terminal */
+  .term{background:#0d1320;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45);font-family:var(--mono);font-size:.86rem}
+  .term-bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line);background:#0f1625}
+  .term-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+  .term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
+  .term-bar b{margin-left:auto;font-weight:400;color:var(--muted);font-size:.75rem}
+  .term pre{padding:18px 20px;min-height:290px;white-space:pre-wrap;color:#c9d4e3}
+  .term .p{color:var(--accent)} .term .k{color:var(--accent2)} .term .s{color:#fbbf24} .term .c{color:var(--muted)}
+  .cursor{display:inline-block;width:8px;height:1em;background:var(--accent);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:40px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .stat b{display:block;font-size:1.7rem;font-weight:800;letter-spacing:-.02em}
+  .stat span{color:var(--muted);font-size:.86rem}
+
+  /* sections */
+  section{padding:72px 0}
+  .eyebrow{font-family:var(--mono);color:var(--accent);font-size:.85rem;margin-bottom:10px}
+  h2{font-size:clamp(1.8rem,3.4vw,2.4rem);letter-spacing:-.02em;margin-bottom:14px}
+  .sub{color:var(--muted);max-width:640px;margin-bottom:40px}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+  .about p{color:#c3cddb;margin-bottom:16px}
+  .facts{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;list-style:none}
+  .facts li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+  .facts li:last-child{border:0}
+  .facts span{color:var(--muted)}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .skill{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;transition:.25s}
+  .skill:hover{border-color:rgba(52,211,153,.45);transform:translateY(-3px)}
+  .skill h3{font-size:1rem;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+  .skill h3 em{font-style:normal;font-family:var(--mono);color:var(--accent);font-size:.85rem}
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tag{font-family:var(--mono);font-size:.76rem;padding:4px 9px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);color:#b8c4d6}
+
+  /* services */
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:48px}
+  .svc .skill p{color:var(--muted);font-size:.93rem}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:st}
+  .step{border-top:2px solid var(--line);padding-top:16px;position:relative}
+  .step::before{counter-increment:st;content:"0" counter(st);font-family:var(--mono);color:var(--accent);font-size:.85rem}
+  .step h3{font-size:1rem;margin:6px 0}
+  .step p{color:var(--muted);font-size:.9rem}
+  @media (max-width:860px){.svc{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.svc,.steps{grid-template-columns:1fr}}
+
+  /* projects */
+  .proj{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px;margin-bottom:24px;display:grid;grid-template-columns:1.25fr 1fr;gap:36px;transition:.25s}
+  .proj:hover{border-color:rgba(96,165,250,.45)}
+  .proj .kind{font-family:var(--mono);font-size:.78rem;color:var(--accent2);margin-bottom:8px}
+  .proj h3{font-size:1.45rem;letter-spacing:-.01em;margin-bottom:10px}
+  .proj p{color:#c3cddb;margin-bottom:14px}
+  .proj ul{list-style:none;margin-bottom:18px}
+  .proj li{padding-left:22px;position:relative;margin-bottom:8px;color:#c3cddb;font-size:.95rem}
+  .proj li::before{content:"▹";position:absolute;left:0;color:var(--accent)}
+  .proj .links{display:flex;gap:16px;font-size:.9rem;font-weight:600;color:var(--accent)}
+  .proj .links a:hover{text-decoration:underline}
+  .diagram{background:#0d1320;border:1px solid var(--line);border-radius:12px;padding:18px;font-family:var(--mono);font-size:.74rem;color:#9fb0c6;align-self:start}
+  .diagram .box{border:1px solid var(--line);border-radius:8px;padding:9px 10px;text-align:center;background:var(--bg2);color:var(--text)}
+  .diagram .box.hl{border-color:rgba(52,211,153,.5);color:var(--accent)}
+  .diagram .row{display:grid;gap:8px;grid-template-columns:repeat(var(--n,1),1fr)}
+  .diagram .arrow{text-align:center;color:var(--muted);line-height:1.6}
+  .nda{font-size:.8rem;color:var(--muted);font-style:italic}
+
+  /* timeline */
+  .tl{position:relative;padding-left:28px;border-left:1px solid var(--line)}
+  .tl-item{position:relative;margin-bottom:36px}
+  .tl-item::before{content:"";position:absolute;left:-34px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  .tl-item.muted::before{border-color:var(--muted)}
+  .tl-item .when{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+  .tl-item h3{font-size:1.1rem;margin:2px 0}
+  .tl-item h3 span{color:var(--accent);font-weight:500}
+  .tl-item p{color:#c3cddb;font-size:.95rem;max-width:720px}
+
+  /* contact */
+  .cta{background:linear-gradient(135deg,rgba(52,211,153,.12),rgba(96,165,250,.10));border:1px solid var(--line);border-radius:22px;padding:56px 40px;text-align:center}
+  .cta p{color:var(--muted);max-width:560px;margin:0 auto 28px}
+  .cta .btns{justify-content:center}
+  footer{padding:36px 0;text-align:center;color:var(--muted);font-size:.85rem;font-family:var(--mono)}
+
+  /* reveal */
+  .r{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+  .r.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r{opacity:1;transform:none}}
+
+  @media (max-width:860px){
+    .hero,.about,.proj{grid-template-columns:1fr}
+    .skills{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    nav ul{display:none}
+    .hero{padding-top:56px}
+  }
+  @media (max-width:520px){.skills{grid-template-columns:1fr}.proj{padding:22px}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a href="#top" class="logo">karim<span>.khaled()</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <div class="who">
+          <div class="avatar"><img src="me.jpg" alt="Karim Khaled" onerror="this.parentNode.remove()"></div>
+          <div><b>Karim Khaled</b><small>Full-Stack .NET Developer · Cairo</small><br>
+            <div class="badge" style="margin-top:8px"><i></i> Open to part-time remote freelance</div></div>
+        </div>
+        <h1>I build <span class="grad">complete systems</span> from scratch, from idea to production.</h1>
+        <p class="lead">I'm Karim, a full-stack .NET developer. Tell me what you need and I'll design, build and ship it. At a fintech company that handles real money, I built a Redis caching service and a complete sales-agent app backend from scratch.</p>
+        <div class="btns">
+          <a class="btn primary" href="#contact">Start a project →</a>
+          <a class="btn ghost" href="#projects">See my work</a>
+        </div>
+      </div>
+      <div class="term" aria-hidden="true">
+        <div class="term-bar"><i></i><i></i><i></i><b>~/karim — zsh</b></div>
+        <pre id="term"></pre>
+      </div>
+    </header>
+
+    <div class="stats r">
+      <div class="stat"><b>1.5+ yrs</b><span>Production fintech backend</span></div>
+      <div class="stat"><b>7+</b><span>Production APIs: mobile, merchant, sales, checkout, dashboard…</span></div>
+      <div class="stat"><b>2</b><span>Services built from scratch: Caching API &amp; Sales App</span></div>
+      <div class="stat"><b>570+</b><span>Commits shipped to production code</span></div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="r">
+        <div class="eyebrow">// about</div>
+        <h2>I fix the problems that slow a business down.</h2>
+        <p>I'm a backend developer at <b>Souhoola</b>, a consumer-finance and Buy-Now-Pay-Later company in Egypt. When I joined, the servers were overloaded. I designed and built a dedicated <b>Redis caching service</b> that took that load off the main systems, and it made a big difference to performance.</p>
+        <p>I also own the <b>Sales App backend</b> from start to finish: every step a sales agent takes, from finding a customer to KYC documents, OTP verification and the admin panel that manages the agents.</p>
+        <p>I like clean boundaries, secure-by-default APIs, and code the next developer can read. I trained in ITI's intensive Full-Stack .NET program, and I'm now taking on part-time freelance work alongside my job.</p>
+      </div>
+      <ul class="facts r">
+        <li><span>Based in</span> Cairo, Egypt (GMT+2)</li>
+        <li><span>Role</span> Full Stack / Backend Developer</li>
+        <li><span>Focus</span> .NET APIs &amp; fintech</li>
+        <li><span>Open to</span> New projects · Remote · Freelance</li>
+        <li><span>Languages</span> Arabic, English</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="r">
+        <div class="eyebrow">// what I can build for you</div>
+        <h2>From idea to production, built from scratch.</h2>
+        <p class="sub">Give me the requirements and I'll design, build and ship the whole thing: database, APIs, admin panel and deployment. Or I can join your existing codebase and deliver features.</p>
+      </div>
+      <div class="svc">
+        <div class="skill r"><h3><em>→</em> Full web apps &amp; SaaS</h3><p>Complete systems built to your requirements, with users, roles, dashboards, payments and reports, ready to launch.</p></div>
+        <div class="skill r"><h3><em>→</em> REST APIs for mobile &amp; web</h3><p>Secure, documented ASP.NET Core APIs your mobile or frontend team can start using right away.</p></div>
+        <div class="skill r"><h3><em>→</em> Admin dashboards</h3><p>Internal panels to manage users, orders, content and data, with role-based access.</p></div>
+        <div class="skill r"><h3><em>→</em> Performance &amp; caching</h3><p>Slow app or overloaded servers? I find the bottleneck and fix it with Redis, better queries and background jobs.</p></div>
+        <div class="skill r"><h3><em>→</em> Integrations</h3><p>Payment gateways, OTP/SMS, email, cloud storage, Google and Facebook login, and webhooks.</p></div>
+        <div class="skill r"><h3><em>→</em> Fixes &amp; new features</h3><p>Bug fixing, refactoring and new features in your existing .NET project, delivered cleanly.</p></div>
+      </div>
+      <div class="steps">
+        <div class="step r"><h3>Understand</h3><p>We go through your requirements and I turn them into a clear plan and estimate.</p></div>
+        <div class="step r"><h3>Design</h3><p>Database, API and architecture, kept simple, secure and ready to grow.</p></div>
+        <div class="step r"><h3>Build</h3><p>Regular updates and demos, so you always see progress.</p></div>
+        <div class="step r"><h3>Ship &amp; support</h3><p>Deployment, documentation and handover, plus support after launch.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="r">
+        <div class="eyebrow">// skills</div>
+        <h2>What I work with every day</h2>
+        <p class="sub">My core stack is the .NET ecosystem, used to build production APIs that handle money, identity and sensitive customer data.</p>
+      </div>
+      <div class="skills">
+        <div class="skill r"><h3><em>01</em> Backend</h3><div class="tags">
+          <span class="tag">C#</span><span class="tag">ASP.NET Core</span><span class="tag">Web API</span><span class="tag">MVC</span><span class="tag">LINQ</span><span class="tag">SignalR</span><span class="tag">AutoMapper</span></div></div>
+        <div class="skill r"><h3><em>02</em> Data</h3><div class="tags">
+          <span class="tag">SQL Server</span><span class="tag">Oracle</span><span class="tag">EF Core</span><span class="tag">Migrations</span><span class="tag">Redis caching</span><span class="tag">Query tuning</span></div></div>
+        <div class="skill r"><h3><em>03</em> Architecture</h3><div class="tags">
+          <span class="tag">Clean Architecture</span><span class="tag">Modular Monolith</span><span class="tag">MediatR</span><span class="tag">Repository / UoW</span><span class="tag">BFF APIs</span></div></div>
+        <div class="skill r"><h3><em>04</em> Security</h3><div class="tags">
+          <span class="tag">JWT</span><span class="tag">ASP.NET Identity</span><span class="tag">OAuth (Google / Facebook)</span><span class="tag">AES-GCM encryption</span><span class="tag">OTP</span></div></div>
+        <div class="skill r"><h3><em>05</em> Infra &amp; Jobs</h3><div class="tags">
+          <span class="tag">Docker</span><span class="tag">Hangfire</span><span class="tag">Feature flags</span><span class="tag">AWS S3</span><span class="tag">Azure DevOps</span><span class="tag">Git</span></div></div>
+        <div class="skill r"><h3><em>06</em> Frontend</h3><div class="tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Razor</span><span class="tag">WinForms</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="r">
+        <div class="eyebrow">// featured work</div>
+        <h2>Selected projects</h2>
+        <p class="sub">Production fintech work, plus personal projects you can open on GitHub.</p>
+      </div>
+
+      <article class="proj r">
+        <div>
+          <div class="kind">PRODUCTION · PERFORMANCE · BUILT FROM SCRATCH</div>
+          <h3>Caching Service — Fixing an Overloaded Backend</h3>
+          <p><b>Problem:</b> the main servers and databases were struggling. Every app screen asked them for the same promotions, deals, products, wallet limits and transactions again and again.</p>
+          <p><b>What I built:</b> a separate, Dockerized <b>Caching API</b> backed by Redis, wired into the core loan and transaction services.</p>
+          <ul>
+            <li>Caches the most-requested data: promotions, deals, products, wallet details, transactions, active clients and credit-score (iScore) results.</li>
+            <li><b>Redis hashes</b> for fast lookups by key, and encryption for sensitive cached values.</li>
+            <li><b>Cache invalidation</b> on refunds, rejections and cancellations, plus Hangfire <b>refresh jobs</b> so the data never goes stale.</li>
+            <li>The result: a big drop in load on the main servers and noticeably faster app responses.</li>
+          </ul>
+          <p class="nda">Company code is under NDA. The diagram shows the general architecture only.</p>
+        </div>
+        <div class="diagram" aria-label="Caching architecture diagram">
+          <div class="row" style="--n:3"><div class="box">Mobile</div><div class="box">Merchant</div><div class="box">Checkout</div></div>
+          <div class="arrow">↓ read ↓</div>
+          <div class="row"><div class="box hl">Caching API (Docker)</div></div>
+          <div class="arrow">↓ hit ✓ &nbsp;&nbsp;·&nbsp;&nbsp; miss ↓</div>
+          <div class="row" style="--n:2"><div class="box hl">Redis</div><div class="box">SQL Server / Oracle</div></div>
+          <div class="arrow">↺ Hangfire refresh jobs · invalidate on refund/cancel</div>
+        </div>
+      </article>
+
+      <article class="proj r">
+        <div>
+          <div class="kind">PRODUCTION · END-TO-END OWNER</div>
+          <h3>Sales Agent App — Full Backend</h3>
+          <p>Souhoola's field sales agents sign up customers on site. I built the backend for the whole journey, from the agent's first login to the finished application.</p>
+          <ul>
+            <li>Agent login with location checks and forced app updates, plus a new <b>OTP verification flow</b>.</li>
+            <li>Finding customers, lookup data, and <b>KYC document upload</b>.</li>
+            <li>All request and response payloads encrypted with <b>AES-GCM</b>.</li>
+            <li><b>Admin panel</b> in the dashboard to manage sales users, reassign clients between agents, and review activity logs.</li>
+          </ul>
+          <p class="nda">Company code is under NDA.</p>
+        </div>
+        <div class="diagram" aria-label="Sales journey diagram">
+          <div class="row"><div class="box">Agent login · OTP · location</div></div>
+          <div class="arrow">↓</div>
+          <div class="row"><div class="box">Find customer · lookups</div></div>
+          <div class="arrow">↓</div>
+          <div class="row"><div class="box hl">KYC documents upload</div></div>
+          <div class="arrow">↓</div>
+          <div class="row"><div class="box">Application submitted</div></div>
+          <div class="arrow">⇅ AES-GCM encrypted · Admin panel &amp; logs</div>
+        </div>
+      </article>
+
+      <article class="proj r">
+        <div>
+          <div class="kind">PRODUCTION · FINTECH · 2025 – NOW</div>
+          <h3>BNPL Platform — Cards, Loans &amp; Checkout</h3>
+          <p>Backend for a Buy-Now-Pay-Later company: a mobile app, a merchant app, online checkout, an admin dashboard and a loan-management core, all running on .NET. I build features from start to finish across these APIs.</p>
+          <ul>
+            <li><b>Virtual cards:</b> card checkout, add-money fees per transaction, card-balance sync from the card processor, and a <b>Hangfire worker that retries failed card-loan credits</b> so customers aren't left without funds.</li>
+            <li><b>Feature flags</b> cached in a single Redis hash with TTL, so features can be turned on or off without a deploy.</li>
+            <li><b>Installment simulator</b> for guests, onboarding users and active customers.</li>
+            <li><b>Payload encryption</b> for the merchant POS API, plus input validation at trust boundaries.</li>
+            <li><b>Auto-loan archiving:</b> exporting archive boxes per loan type, with the loan details auditors need.</li>
+            <li>Mobile features: car-loan program, card promotions, FAQs and terms, and security questions with hashed answers.</li>
+            <li>Helping move a large monolith toward <b>isolated feature modules</b> that talk through MediatR.</li>
+          </ul>
+          <p class="nda">Company code is under NDA. The diagram shows the general architecture only.</p>
+        </div>
+        <div class="diagram" aria-label="Architecture diagram">
+          <div class="row" style="--n:4"><div class="box">Mobile</div><div class="box">Merchant</div><div class="box">Checkout</div><div class="box">Admin</div></div>
+          <div class="arrow">↓ BFF APIs · JWT · encryption ↓</div>
+          <div class="row" style="--n:2"><div class="box hl">Core services</div><div class="box hl">Feature modules</div></div>
+          <div class="arrow">↓ MediatR · Hangfire · Redis ↓</div>
+          <div class="row" style="--n:2"><div class="box">SQL Server</div><div class="box">Oracle (Loans)</div></div>
+        </div>
+      </article>
+
+      <article class="proj r">
+        <div>
+          <div class="kind">PERSONAL · ITI GRADUATION PROJECT</div>
+          <h3>Gym Community — Social Fitness API</h3>
+          <p>A full backend for a fitness community platform, built with ASP.NET Core 9 using Clean Architecture (API, Application, Domain and Infrastructure layers).</p>
+          <ul>
+            <li>Authentication with <b>ASP.NET Identity + JWT</b>, plus <b>Google and Facebook</b> login.</li>
+            <li><b>Real-time</b> features with SignalR.</li>
+            <li>Media uploads to <b>AWS S3</b>, email through a separate MailKit service, and <b>QR code</b> generation.</li>
+            <li>EF Core with SQL Server, AutoMapper DTOs, and interactive API docs with Scalar.</li>
+          </ul>
+          <div class="links"><a href="https://github.com/karimkhaled8/GymCommunity" target="_blank" rel="noopener">GitHub →</a></div>
+        </div>
+        <div class="diagram" aria-label="Architecture diagram">
+          <div class="row"><div class="box">API · Controllers · DTOs</div></div>
+          <div class="arrow">↓</div>
+          <div class="row"><div class="box hl">Application · Services</div></div>
+          <div class="arrow">↓</div>
+          <div class="row"><div class="box">Domain · Models · Enums</div></div>
+          <div class="arrow">↑</div>
+          <div class="row" style="--n:3"><div class="box">EF Core</div><div class="box">AWS S3</div><div class="box">Email</div></div>
+        </div>
+      </article>
+
+      <article class="proj r">
+        <div>
+          <div class="kind">PERSONAL · DESKTOP APP</div>
+          <h3>The Club Gym — Management System</h3>
+          <p>A Windows Forms desktop app for running a gym: managing members, subscriptions and daily operations, built on Entity Framework with code-first migrations.</p>
+          <ul>
+            <li>C#, WinForms and EF Core with code-first migrations.</li>
+            <li>Multi-screen workflow covering the full gym front desk.</li>
+          </ul>
+          <div class="links"><a href="https://github.com/karimkhaled8/TheClubGymproject" target="_blank" rel="noopener">GitHub →</a></div>
+        </div>
+        <div class="diagram" aria-label="Architecture diagram">
+          <div class="row"><div class="box">WinForms UI</div></div>
+          <div class="arrow">↓</div>
+          <div class="row"><div class="box hl">Models · EF Core</div></div>
+          <div class="arrow">↓</div>
+          <div class="row"><div class="box">SQL Server</div></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="r">
+        <div class="eyebrow">// experience &amp; education</div>
+        <h2>The path so far</h2>
+        <p class="sub">Where I've worked and studied.</p>
+      </div>
+      <div class="tl">
+        <div class="tl-item r"><div class="when">May 2025 — Present</div>
+          <h3>Full Stack Developer <span>@ Souhoola</span></h3>
+          <p>Built the Redis Caching API to take load off overloaded servers, and the full Sales Agent App backend. Also built features across the mobile, merchant, checkout and dashboard APIs: virtual cards, loans, background jobs and feature flags.</p></div>
+        <div class="tl-item r"><div class="when">Nov 2024 — May 2025</div>
+          <h3>Full-Stack .NET Program <span>@ ITI · Scholarship</span></h3>
+          <p>Intensive Full-Stack Web Development track at Egypt's Information Technology Institute, covering C#, ASP.NET Core, EF Core, SQL Server and front-end, and ending with the Gym Community project.</p></div>
+        <div class="tl-item r"><div class="when">2019 — 2024</div>
+          <h3>B.Sc. Engineering <span>@ Helwan University</span></h3>
+          <p>Engineering degree. It's where I learned the analytical problem-solving I now use in software.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta r">
+        <div class="eyebrow">// let's build something</div>
+        <h2>Have a project in mind? Let's build it.</h2>
+        <p>Whether it's a new system built from scratch or new features for an app you already have, send me your requirements and I'll reply with a plan and an estimate.</p>
+        <div class="btns">
+          <a class="btn primary" href="mailto:karimkhaled889@yahoo.com">Email me</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/karimkhaledd" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn ghost" href="https://github.com/karimkhaled8" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="y"></span> Karim Khaled · built by hand, hosted free on GitHub Pages</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  // typed terminal intro
+  const lines = [
+    ['<span class="p">$</span> whoami', 500],
+    ['karim khaled — backend .NET engineer', 250],
+    ['<span class="p">$</span> cat stack.json', 500],
+    ['{ <span class="k">"lang"</span>: <span class="s">"C#"</span>, <span class="k">"api"</span>: <span class="s">"ASP.NET Core"</span>,', 120],
+    ['  <span class="k">"db"</span>: [<span class="s">"SQL Server"</span>, <span class="s">"Oracle"</span>, <span class="s">"Redis"</span>],', 120],
+    ['  <span class="k">"domain"</span>: <span class="s">"fintech · BNPL · cards"</span> }', 250],
+    ['<span class="p">$</span> dotnet run --project ./your-idea', 500],
+    ['<span class="c">Building... ✓ secure  ✓ tested  ✓ shipped</span>', 300],
+  ];
+  const term = document.getElementById('term');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (async () => {
+    let html = '';
+    for (const [l, wait] of lines) {
+      if (!reduced) await new Promise(r => setTimeout(r, wait));
+      html += l + '\n';
+      term.innerHTML = html + '<span class="cursor"></span>';
+    }
+  })();
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), {threshold:.12});
+  document.querySelectorAll('.r').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
