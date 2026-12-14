@@ -223,7 +223,7 @@
             <div class="badge" style="margin-top:8px"><i></i> Open to part-time remote freelance</div></div>
         </div>
         <h1>I build <span class="grad" id="rot">complete systems</span> from scratch, from idea to production.</h1>
-        <p class="lead">I'm Karim, a full-stack .NET developer. Tell me what you need and I'll design, build and ship it. At a fintech company that handles real money, I built the Noon &amp; Carrefour checkout integrations, the loan booking and refund engine, a Redis caching service, and a complete sales-agent app backend.</p>
+        <p class="lead">I'm Karim, a full-stack .NET developer. Tell me what you need and I'll design, build and ship it. At a fintech company that handles real money, I built third-party integrations with major merchants like Noon and Carrefour, the loan booking and refund engine, a Redis caching service, and a complete sales-agent app backend.</p>
         <div class="btns">
           <a class="btn primary" href="#contact">Start a project →</a>
           <a class="btn ghost" href="#projects">See my work</a>
@@ -240,7 +240,7 @@
     <div class="stats r">
       <div class="stat"><b data-to="1.5" data-dec="1" data-suf="+ yrs">1.5+ yrs</b><span>Production fintech backend</span></div>
       <div class="stat"><b data-to="7" data-suf="+">7+</b><span>Production APIs: mobile, merchant, sales, checkout, dashboard…</span></div>
-      <div class="stat"><b>Noon · Carrefour</b><span>Checkout integrations I built end to end</span></div>
+      <div class="stat"><b>3rd-party</b><span>Integrations built end to end: merchants, payments, webhooks</span></div>
       <div class="stat"><b data-to="570" data-suf="+">570+</b><span>Commits shipped to production code</span></div>
     </div>
   </div>
@@ -251,7 +251,7 @@
         <div class="eyebrow">// about</div>
         <h2>I fix the problems that slow a business down.</h2>
         <p>I'm a backend developer at <b>Souhoola</b>, a consumer-finance and Buy-Now-Pay-Later company in Egypt. When I joined, the servers were overloaded. I designed and built a dedicated <b>Redis caching service</b> that took that load off the main systems, and it made a big difference to performance.</p>
-        <p>I own the <b>loan booking and refund engine</b>, from the moment a customer pays to a full or partial refund, and I built the <b>online checkout integrations with Noon and Carrefour</b> that let shoppers pay with Souhoola through an embedded iframe.</p>
+        <p>I own the <b>loan booking and refund engine</b>, from the moment a customer pays to a full or partial refund, and I build <b>third-party integrations</b>: connecting external merchants, payment flows and partner APIs to our platform. Examples include Noon and Carrefour, where shoppers pay with Souhoola through an embedded checkout.</p>
         <p>I also own the <b>Sales App backend</b> from start to finish: every step a sales agent takes, from finding a customer to KYC documents, OTP verification and the admin panel that manages the agents.</p>
         <p>I like clean boundaries, secure-by-default APIs, and code the next developer can read. I trained in ITI's intensive Full-Stack .NET program, and I'm now taking on part-time freelance work alongside my job.</p>
       </div>
@@ -277,7 +277,7 @@
         <div class="skill r"><h3><em>→</em> REST APIs for mobile &amp; web</h3><p>Secure, documented ASP.NET Core APIs your mobile or frontend team can start using right away.</p></div>
         <div class="skill r"><h3><em>→</em> Admin dashboards</h3><p>Internal panels to manage users, orders, content and data, with role-based access.</p></div>
         <div class="skill r"><h3><em>→</em> Performance &amp; caching</h3><p>Slow app or overloaded servers? I find the bottleneck and fix it with Redis, better queries and background jobs.</p></div>
-        <div class="skill r"><h3><em>→</em> Integrations</h3><p>Payment flows, checkout iframes, merchant webhooks, OTP/SMS, email, cloud storage and social login. I've shipped these for Noon and Carrefour.</p></div>
+        <div class="skill r"><h3><em>→</em> Third-party integrations</h3><p>Connect your system to any external API or partner: payment providers, merchant platforms, webhooks, OTP/SMS, email, cloud storage and social login.</p></div>
         <div class="skill r"><h3><em>→</em> Fixes &amp; new features</h3><p>Bug fixing, refactoring and new features in your existing .NET project, delivered cleanly.</p></div>
       </div>
       <div class="steps">
@@ -323,20 +323,20 @@
 
       <article class="proj r">
         <div>
-          <div class="kind">PRODUCTION · PAYMENTS · NOON &amp; CARREFOUR</div>
-          <h3>Online Checkout — Pay with Souhoola</h3>
-          <p>I built the end-to-end integration that lets customers of <b>Noon</b> and <b>Carrefour</b> choose Souhoola as a payment method and pay in installments at checkout.</p>
+          <div class="kind">PRODUCTION · THIRD-PARTY INTEGRATIONS</div>
+          <h3>Third-Party Integrations &amp; Online Checkout</h3>
+          <p>I build and own the integrations between Souhoola and external partners: merchant platforms, payment flows and partner APIs. For example, customers of major merchants like <b>Noon</b> and <b>Carrefour</b> can choose Souhoola as a payment method and pay in installments at checkout.</p>
           <ul>
             <li><b>Embedded iframe checkout flow:</b> merchant-token auth, customer login, installment plans and discounts, admin fees, and booking the loan.</li>
             <li><b>OTP verification</b> made idempotent and run as background jobs, so double clicks and retries never cause double charges.</li>
-            <li><b>Merchant webhooks</b> for Noon and Carrefour, sent on success, failure, refund and partial refund, and always delivered, even when a step fails.</li>
+            <li><b>Partner webhooks</b> sent on success, failure, refund and partial refund, and always delivered, even when a step fails.</li>
             <li><b>Refund and partial-refund APIs</b> for merchants, idempotent and linked to the parent transaction.</li>
           </ul>
           <p class="nda">Company code is under NDA. The diagram shows the general flow only.</p>
         </div>
         <div class="diagram" aria-label="Checkout flow diagram">
-          <div class="row" style="--n:2"><div class="box">Noon</div><div class="box">Carrefour</div></div>
-          <div class="arrow">↓ "Pay with Souhoola"</div>
+          <div class="row" style="--n:3"><div class="box">Merchant A</div><div class="box">Merchant B</div><div class="box">Partner API</div></div>
+          <div class="arrow">↓ secure integration API</div>
           <div class="row"><div class="box hl">Checkout iframe · login · OTP</div></div>
           <div class="arrow">↓</div>
           <div class="row"><div class="box">Choose installment plan</div></div>
@@ -500,7 +500,7 @@
       <div class="tl">
         <div class="tl-item r"><div class="when">May 2025 — Present</div>
           <h3>Full Stack Developer <span>@ Souhoola</span></h3>
-          <p>Owner of loan booking and refunds and the Noon &amp; Carrefour checkout integrations. Built the Redis Caching API to take load off overloaded servers, and the full Sales Agent App backend. Also built features across the mobile, merchant, checkout and dashboard APIs: virtual cards, loans, background jobs and feature flags.</p></div>
+          <p>Owner of loan booking and refunds and of third-party integrations with merchants and partners, such as Noon and Carrefour. Built the Redis Caching API to take load off overloaded servers, and the full Sales Agent App backend. Also built features across the mobile, merchant, checkout and dashboard APIs: virtual cards, loans, background jobs and feature flags.</p></div>
         <div class="tl-item r"><div class="when">Nov 2024 — May 2025</div>
           <h3>Full-Stack .NET Program <span>@ ITI · Scholarship</span></h3>
           <p>Intensive Full-Stack Web Development track at Egypt's Information Technology Institute, covering C#, ASP.NET Core, EF Core, SQL Server and front-end, and ending with the Gym Community project.</p></div>
@@ -589,7 +589,7 @@
   if (!reduced) {
     rot.classList.add('rot');
     const h1 = rot.closest('h1'); h1.style.minHeight = h1.offsetHeight + 'px';
-    const words = ['complete systems', 'payment flows', 'fintech APIs', 'booking engines', 'admin panels'];
+    const words = ['complete systems', 'API integrations', 'payment flows', 'fintech APIs', 'booking engines', 'admin panels'];
     let w = 0;
     const sleep = ms => new Promise(r => setTimeout(r, ms));
     (async () => {
