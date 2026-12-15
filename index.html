@@ -159,6 +159,14 @@
   .diagram .box.hl{border-color:rgba(52,211,153,.5);color:var(--accent)}
   .diagram .row{display:grid;gap:8px;grid-template-columns:repeat(var(--n,1),1fr)}
   .diagram .arrow{text-align:center;color:var(--muted);line-height:1.6}
+  .proj .links{flex-wrap:wrap;align-items:center}
+  .demo{font:inherit;font-weight:600;color:#04120c;background:var(--accent);border:0;border-radius:8px;padding:7px 14px;cursor:pointer;transition:.2s}
+  .demo:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(52,211,153,.3)}
+  #demo{border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:0;width:min(560px,94vw);max-height:92vh;color:var(--text)}
+  #demo::backdrop{background:rgba(3,6,12,.8);backdrop-filter:blur(4px)}
+  #demo .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+  #demo .bar button{background:none;border:0;color:var(--text);font-size:1.4rem;cursor:pointer;line-height:1}
+  #demo iframe{display:block;width:100%;height:min(720px,80vh);border:0;background:#fff}
   .nda{font-size:.8rem;color:var(--muted);font-style:italic}
 
   /* timeline */
@@ -262,6 +270,7 @@
         <li><span>Role</span> Full Stack / Backend Developer</li>
         <li><span>Stack</span> ASP.NET Core · Angular</li>
         <li><span>Open to</span> New projects · Remote · Freelance</li>
+        <li><span>Recognition</span> 🏆 Aspire Award, Souhoola</li>
         <li><span>Languages</span> Arabic, English, German (basic)</li>
       </ul>
     </div>
@@ -457,10 +466,11 @@
             <li>Authentication with <b>ASP.NET Identity + JWT</b>, plus <b>Google and Facebook</b> login.</li>
             <li><b>E-commerce module</b> with payment gateways (<b>Paymob, ValU</b>).</li>
             <li><b>Real-time chat</b> with SignalR, and a <b>QR-based gym access</b> system.</li>
+            <li><b>AI GymPro</b> premium assistant that generates workout and meal plans.</li>
             <li>Media uploads to <b>AWS S3</b> and email through a separate MailKit service.</li>
             <li>EF Core with SQL Server, AutoMapper DTOs, and interactive API docs with Scalar.</li>
           </ul>
-          <div class="links"><a href="https://github.com/karimkhaled8/GymCommunity" target="_blank" rel="noopener">GitHub →</a></div>
+          <div class="links"><button class="demo" data-post="7329990397500264450">▶ Watch demo</button><a href="https://github.com/karimkhaled8/GymCommunity" target="_blank" rel="noopener">Backend →</a><a href="https://github.com/Habosa162/GymCommunityFE" target="_blank" rel="noopener">Frontend →</a></div>
         </div>
         <div class="diagram" aria-label="Architecture diagram">
           <div class="row"><div class="box">API · Controllers · DTOs</div></div>
@@ -475,24 +485,49 @@
 
       <article class="proj r">
         <div>
+          <div class="kind">PERSONAL · E-COMMERCE</div>
+          <h3>VerdiShop — E-Commerce Platform</h3>
+          <p>A full e-commerce store built with <b>Angular + Bootstrap</b> on the front end and an <b>ASP.NET Core API</b> with Identity on the back end.</p>
+          <ul>
+            <li><b>Guest cart and wishlist</b> saved locally, then <b>synced to the account on login</b>, so nothing is lost.</li>
+            <li>Cart, wishlist and orders persisted on the server after sign-in.</li>
+            <li><b>Admin panel</b> for products, categories, orders and inventory; only admins can manage other admins.</li>
+            <li>Role-based security with ASP.NET Identity and SQL Server.</li>
+          </ul>
+          <div class="links"><button class="demo" data-post="7328599925053669377">▶ Watch demo</button><a href="https://github.com/Habosa162/EcommerceFE" target="_blank" rel="noopener">Frontend →</a><a href="https://github.com/Habosa162/EcommerceBE" target="_blank" rel="noopener">Backend →</a></div>
+        </div>
+        <div class="diagram" aria-label="E-commerce diagram">
+          <div class="row" style="--n:2"><div class="box">Guest · localStorage</div><div class="box">Admin panel</div></div>
+          <div class="arrow">↓ login → cart sync</div>
+          <div class="row"><div class="box hl">Angular SPA</div></div>
+          <div class="arrow">↓ JWT</div>
+          <div class="row"><div class="box hl">ASP.NET Core API · Identity</div></div>
+          <div class="arrow">↓</div>
+          <div class="row"><div class="box">SQL Server</div></div>
+        </div>
+      </article>
+
+      <article class="proj r">
+        <div>
           <div class="kind">PERSONAL · E-LEARNING</div>
           <h3>Learning Management System</h3>
           <p>A role-based e-learning platform, similar to Udemy, for instructors, students and admins, covering the full course lifecycle.</p>
           <ul>
-            <li>ASP.NET Core MVC with <b>Identity-based authentication</b>.</li>
-            <li><b>Role-based access</b> for instructors, students and admins.</li>
-            <li>Course management, <b>progress tracking</b> and assessments.</li>
-            <li>Relational database design in SQL Server.</li>
+            <li>ASP.NET Core MVC with <b>Identity-based, role-based access</b> for instructors, students and admins.</li>
+            <li><b>Paymob payment integration</b> for buying courses.</li>
+            <li>Admin course approval, plus <b>dashboards</b> for income, best sellers and engagement.</li>
+            <li>Quizzes, <b>progress tracking</b>, notes, wishlist, reviews and <b>completion certificates</b>.</li>
           </ul>
+          <div class="links"><button class="demo" data-post="7328589137559687168">▶ Watch demo</button><a href="https://github.com/M0stafaSamir/LearingManagementSystem" target="_blank" rel="noopener">GitHub →</a></div>
         </div>
         <div class="diagram" aria-label="LMS diagram">
           <div class="row" style="--n:3"><div class="box">Instructor</div><div class="box">Student</div><div class="box">Admin</div></div>
           <div class="arrow">↓ Identity · roles</div>
           <div class="row"><div class="box hl">ASP.NET Core MVC</div></div>
           <div class="arrow">↓</div>
-          <div class="row" style="--n:3"><div class="box">Courses</div><div class="box">Progress</div><div class="box">Assessments</div></div>
+          <div class="row" style="--n:3"><div class="box">Courses</div><div class="box">Progress</div><div class="box">Quizzes</div></div>
           <div class="arrow">↓</div>
-          <div class="row"><div class="box">SQL Server</div></div>
+          <div class="row" style="--n:2"><div class="box">SQL Server</div><div class="box hl">Paymob</div></div>
         </div>
       </article>
 
@@ -502,10 +537,11 @@
           <h3>The Club Gym — Management System</h3>
           <p>A Windows Forms desktop app for running a gym: managing members, subscriptions and daily operations, built on Entity Framework with code-first migrations.</p>
           <ul>
-            <li>C#, WinForms and EF Core with code-first migrations.</li>
-            <li>Multi-screen workflow covering the full gym front desk.</li>
+            <li>Member side: login, profile, schedule, joining classes, registering a friend and renewing memberships.</li>
+            <li>Admin side: full member management with search and CRUD.</li>
+            <li>C#, WinForms and EF Core (code first), with class-popularity charts.</li>
           </ul>
-          <div class="links"><a href="https://github.com/karimkhaled8/TheClubGymproject" target="_blank" rel="noopener">GitHub →</a></div>
+          <div class="links"><button class="demo" data-post="7289399488455045120">▶ Watch demo</button><a href="https://github.com/karimkhaled8/TheClubGymproject" target="_blank" rel="noopener">GitHub →</a></div>
         </div>
         <div class="diagram" aria-label="Architecture diagram">
           <div class="row"><div class="box">WinForms UI</div></div>
@@ -528,10 +564,10 @@
       <div class="tl">
         <div class="tl-item r"><div class="when">May 2025 — Present</div>
           <h3>Full Stack Developer <span>@ Souhoola</span></h3>
-          <p>Owner of loan booking and refunds and of third-party integrations with merchants and partners, such as Noon and Carrefour. Built the Redis caching layer for Black Friday traffic and the full-stack Sales Agent Platform (ASP.NET Core + Angular), and helped upgrade services from .NET Core 3 to .NET 8. Also built features across the mobile, merchant, checkout and dashboard APIs: virtual cards, loans, background jobs and feature flags.</p></div>
+          <p><b>🏆 Aspire Award recipient</b>, recognized by the CEO and HR. Also part of the team behind the PCI DSS 4.0.1 certification renewal. Owner of loan booking and refunds and of third-party integrations with merchants and partners, such as Noon and Carrefour. Built the Redis caching layer for Black Friday traffic and the full-stack Sales Agent Platform (ASP.NET Core + Angular), and helped upgrade services from .NET Core 3 to .NET 8. Also built features across the mobile, merchant, checkout and dashboard APIs: virtual cards, loans, background jobs and feature flags.</p></div>
         <div class="tl-item r"><div class="when">Nov 2024 — May 2025</div>
           <h3>Full-Stack .NET Program <span>@ ITI · Scholarship</span></h3>
-          <p>Intensive Full-Stack Web Development track at Egypt's Information Technology Institute, covering C#, ASP.NET Core, EF Core, SQL Server and front-end, and ending with the Gym Community project.</p></div>
+          <p>Intensive Full-Stack Web Development track at Egypt's Information Technology Institute, covering C#, ASP.NET Core, EF Core, SQL Server and front-end, plus Agile (Scrum, Kanban, SAFe), cybersecurity basics and presentation skills, and ending with the ThunderFit graduation project.</p></div>
         <div class="tl-item r"><div class="when">2019 — 2024</div>
           <h3>B.Sc. Engineering <span>@ Helwan University</span></h3>
           <p>Engineering degree. It's where I learned the analytical problem-solving I now use in software.</p></div>
@@ -556,6 +592,10 @@
   </section>
 </main>
 
+<dialog id="demo" aria-label="Project demo">
+  <div class="bar"><span>demo via LinkedIn · scroll to the video ↓</span><button type="button" aria-label="Close demo">×</button></div>
+  <iframe title="Project demo video" allowfullscreen></iframe>
+</dialog>
 <footer>© <span id="y"></span> Karim Khaled · built by hand, hosted free on GitHub Pages</footer>
 
 <script>
@@ -600,6 +640,16 @@
     el.style.transitionDelay = (sibs.indexOf(el) % 6) * 90 + 'ms';
     io.observe(el);
   });
+
+  // demo videos: LinkedIn post embeds, loaded only when opened, cleared on close to stop playback
+  const dlg = document.getElementById('demo'), frame = dlg.querySelector('iframe');
+  document.querySelectorAll('.demo').forEach(b => b.addEventListener('click', () => {
+    frame.src = 'https://www.linkedin.com/embed/feed/update/urn:li:activity:' + b.dataset.post + '?collapsed=1';
+    dlg.showModal();
+  }));
+  dlg.querySelector('.bar button').onclick = () => dlg.close();
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => frame.src = 'about:blank');
 
   // scroll progress bar
   const bar = document.getElementById('progress');
