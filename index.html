@@ -160,6 +160,7 @@
   .diagram .row{display:grid;gap:8px;grid-template-columns:repeat(var(--n,1),1fr)}
   .diagram .arrow{text-align:center;color:var(--muted);line-height:1.6}
   .proj .links{flex-wrap:wrap;align-items:center}
+  .proj h3 + .demo{margin:2px 0 16px}
   .demo{font:inherit;font-weight:600;color:#04120c;background:var(--accent);border:0;border-radius:8px;padding:7px 14px;cursor:pointer;transition:.2s}
   .demo:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(52,211,153,.3)}
   #demo{margin:auto;border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:0;width:min(1100px,94vw);color:var(--text);overflow:hidden}
@@ -463,6 +464,7 @@
         <div>
           <div class="kind">PERSONAL · ITI GRADUATION PROJECT</div>
           <h3>ThunderFit — Fitness Community Platform</h3>
+          <button class="demo" data-video="thunderfit-demo" data-post="7329990397500264450">▶ Watch demo</button>
           <p>A full-stack fitness platform that connects gyms, coaches and customers. Built with <b>Angular and ASP.NET Core 9</b> using Clean Architecture, with separate roles for Admin, Gym Owner, Coach and Customer.</p>
           <ul>
             <li>Authentication with <b>ASP.NET Identity + JWT</b>, plus <b>Google and Facebook</b> login.</li>
@@ -472,7 +474,7 @@
             <li>Media uploads to <b>AWS S3</b> and email through a separate MailKit service.</li>
             <li>EF Core with SQL Server, AutoMapper DTOs, and interactive API docs with Scalar.</li>
           </ul>
-          <div class="links"><button class="demo" data-video="thunderfit-demo" data-post="7329990397500264450">▶ Watch demo</button><a href="https://github.com/karimkhaled8/GymCommunity" target="_blank" rel="noopener">Backend →</a><a href="https://github.com/Habosa162/GymCommunityFE" target="_blank" rel="noopener">Frontend →</a></div>
+          <div class="links"><a href="https://github.com/karimkhaled8/GymCommunity" target="_blank" rel="noopener">Backend →</a><a href="https://github.com/Habosa162/GymCommunityFE" target="_blank" rel="noopener">Frontend →</a></div>
         </div>
         <div class="diagram" aria-label="Architecture diagram">
           <div class="row"><div class="box">API · Controllers · DTOs</div></div>
@@ -513,6 +515,7 @@
         <div>
           <div class="kind">PERSONAL · E-LEARNING</div>
           <h3>Learning Management System</h3>
+          <button class="demo" data-video="lms-demo" data-post="7328589137559687168">▶ Watch demo</button>
           <p>A role-based e-learning platform, similar to Udemy, for instructors, students and admins, covering the full course lifecycle.</p>
           <ul>
             <li>ASP.NET Core MVC with <b>Identity-based, role-based access</b> for instructors, students and admins.</li>
@@ -520,7 +523,7 @@
             <li>Admin course approval, plus <b>dashboards</b> for income, best sellers and engagement.</li>
             <li>Quizzes, <b>progress tracking</b>, notes, wishlist, reviews and <b>completion certificates</b>.</li>
           </ul>
-          <div class="links"><button class="demo" data-video="lms-demo" data-post="7328589137559687168">▶ Watch demo</button><a href="https://github.com/M0stafaSamir/LearingManagementSystem" target="_blank" rel="noopener">GitHub →</a></div>
+          <div class="links"><a href="https://github.com/M0stafaSamir/LearingManagementSystem" target="_blank" rel="noopener">GitHub →</a></div>
         </div>
         <div class="diagram" aria-label="LMS diagram">
           <div class="row" style="--n:3"><div class="box">Instructor</div><div class="box">Student</div><div class="box">Admin</div></div>
